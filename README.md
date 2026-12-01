@@ -12,3 +12,6 @@ STM32F103C8T6（标准库）实验仓。
 | 04-ir-polling | 对射式红外传感器轮询读取 |
 | 05-oled-mylib | SSD1306 软件模拟 I2C 驱动（精简版，无字库） |
 | 06-ir-exti-nvic | 双 EXTI：NVIC 抢占 / 同级排队 / 长 ISR 饿死 / 挂起位重触发实验，含 SysTick 毫秒时基 |
+| 07-rotary-encoder | 正交编码器解码：A 相 EXTI 中断 + B 相电平判向，20ms 时间戳消抖，ISR 记账 / 主循环报账 |
+
+> 07 的 OLED 驱动暂用课程库（含字库），之后替换为自写库 + mini 字库。
