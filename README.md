@@ -17,5 +17,6 @@ STM32F103C8T6（标准库）实验仓。
 | 09-knob-breathing-led | 三件小系统：旋转编码器调速（20ms 时间戳消抖 EXTI）+ 软件 PWM 呼吸灯 + OLED 数值显示 |
 | 10-hardware-pwm-breathing-led | TIM2 硬件 PWM 呼吸灯：PWM1 输出比较 + AF_PP 复用输出 + 编码器调速 + OLED 显示，SysTick 时基收进 Delay_Init() |
 | 11-hardware-pwm-servo | TIM2 硬件 PWM 驱动舵机：50Hz 周期（Period 19999），CCR 500~2500 对应 0~180°，锯齿扫描 + 编码器调速 + OLED 显示 |
+| 12-hardware-pwm-dc-motor | TIM2 硬件 PWM 驱动直流电机（TB6612）：20kHz（PSC 0 / Period 3599），CCR = speed 绝对值 × 36 对应 ±100 挡，AIN1/AIN2 定方向，编码器调速 + OLED 显示；已知问题：电机碳刷噪声串入编码器 A 线致数值自爬（待电机两端加 104 电容） |
 
-> 07/09/10/11 的 OLED 驱动暂用课程库（含字库），之后替换为自写库 + mini 字库。
+> 07/09/10/11/12 的 OLED 驱动暂用课程库（含字库），之后替换为自写库 + mini 字库。
