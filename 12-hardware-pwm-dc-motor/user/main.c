@@ -4,7 +4,6 @@
 #include "Motor.h"
 #include "LED.h"
 
-volatile int16_t ccr=0;
 volatile int16_t speed=0;
 
 void EXTI0_IRQHandler(void){

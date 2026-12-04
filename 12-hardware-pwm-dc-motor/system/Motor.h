@@ -1,4 +1,4 @@
-#ifndef MOTHR_H
+#ifndef MOTOR_H
 #define MOTOR_H
 #include "stm32f10x.h"
 
