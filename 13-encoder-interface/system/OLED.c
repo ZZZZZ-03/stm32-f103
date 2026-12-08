@@ -73,8 +73,8 @@ void OLED_I2C_SendByte(uint8_t Byte)
 void OLED_WriteCommand(uint8_t Command)
 {
 	OLED_I2C_Start();
-	OLED_I2C_SendByte(0x78);			//从机地址
-	OLED_I2C_SendByte(0x00);			//写命令
+	OLED_I2C_SendByte(0x78);		//从机地址
+	OLED_I2C_SendByte(0x00);		//写命令
 	OLED_I2C_SendByte(Command); 
 	OLED_I2C_Stop();
 }
@@ -87,8 +87,8 @@ void OLED_WriteCommand(uint8_t Command)
 void OLED_WriteData(uint8_t Data)
 {
 	OLED_I2C_Start();
-	OLED_I2C_SendByte(0x78);			//从机地址
-	OLED_I2C_SendByte(0x40);			//写数据
+	OLED_I2C_SendByte(0x78);		//从机地址
+	OLED_I2C_SendByte(0x40);		//写数据
 	OLED_I2C_SendByte(Data);
 	OLED_I2C_Stop();
 }
@@ -101,7 +101,7 @@ void OLED_WriteData(uint8_t Data)
   */
 void OLED_SetCursor(uint8_t Y, uint8_t X)
 {
-	OLED_WriteCommand(0xB0 | Y);						//设置Y位置
+	OLED_WriteCommand(0xB0 | Y);					//设置Y位置
 	OLED_WriteCommand(0x10 | ((X & 0xF0) >> 4));	//设置X位置高4位
 	OLED_WriteCommand(0x00 | (X & 0x0F));			//设置X位置低4位
 }
@@ -134,7 +134,7 @@ void OLED_Clear(void)
 void OLED_ShowChar(uint8_t Line, uint8_t Column, char Char)
 {      	
 	uint8_t i;
-	OLED_SetCursor((Line - 1) * 2, (Column - 1) * 8);			//设置光标位置在上半部分
+	OLED_SetCursor((Line - 1) * 2, (Column - 1) * 8);		//设置光标位置在上半部分
 	for (i = 0; i < 8; i++)
 	{
 		OLED_WriteData(OLED_F8x16[Char - ' '][i]);			//显示上半部分内容
@@ -317,5 +317,5 @@ void OLED_Init(void)
 
 	OLED_WriteCommand(0xAF);	//开启显示
 		
-	OLED_Clear();			//OLED清屏
+	OLED_Clear();				//OLED清屏
 }
